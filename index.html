@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c0e14">
+<title>AALDIXYZ BROWSER</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">A</span><span>AALDIXYZ</span></div>
+    <div class="nav-label">WORKSPACE</div>
+    <button class="nav active" data-view="profiles">▦ <span>Profiles</span></button>
+    <button class="nav" data-view="browser">◉ <span>Browser</span></button>
+    <button class="nav" data-view="proxy">⌁ <span>Proxy settings</span></button>
+    <div class="sidebar-foot">LOCAL WORKSPACE<br><small>Version 1.0.0 · MVP</small></div>
+  </aside>
+  <main>
+    <header><div><div class="eyebrow">AALDIXYZ WORKSPACE</div><h1 id="page-title">Browser profiles</h1></div><span class="status"><i></i> Local storage</span></header>
+    <section id="profiles-view" class="view">
+      <div class="toolbar"><div><h2>Your profiles</h2><p class="muted">Create and organize separate profile records on this device.</p></div><button class="primary" id="add-profile">＋ New profile</button></div>
+      <div class="stats"><div class="stat"><span>ALL PROFILES</span><strong id="profile-count">0</strong></div><div class="stat"><span>STORAGE</span><strong>On device</strong></div><div class="stat"><span>SYNC</span><strong class="amber">Not connected</strong></div></div>
+      <div id="profile-list" class="profile-grid"></div>
+      <div id="empty" class="empty"><div class="empty-icon">▦</div><h3>No profiles yet</h3><p>Create your first browser profile to get started.</p><button class="primary" id="empty-add">Create profile</button></div>
+    </section>
+    <section id="browser-view" class="view hidden">
+      <div class="panel"><h2>Open a website</h2><p class="muted">Enter a URL. External sites open in the in-app browser view.</p><form id="url-form"><input id="url-input" placeholder="https://example.com" autocomplete="url"><button class="primary">Open website ↗</button></form><div class="hint">Tip: include https:// for secure browsing.</div><iframe id="web-frame" title="Web browsing area" referrerpolicy="no-referrer"></iframe></div>
+    </section>
+    <section id="proxy-view" class="view hidden">
+      <div class="panel"><h2>Proxy configuration</h2><p class="muted">Save connection notes for your own reference. This MVP does not route browser traffic through a proxy yet.</p><label>Proxy type</label><select id="proxy-type"><option>HTTP</option><option>HTTPS</option><option>SOCKS5</option></select><label>Host</label><input id="proxy-host" placeholder="proxy.example.com"><label>Port</label><input id="proxy-port" placeholder="8080" inputmode="numeric"><label>Username (optional)</label><input id="proxy-user" placeholder="Username"><button class="primary" id="save-proxy">Save configuration</button><p id="proxy-status" class="hint"></p></div>
+    </section>
+    <footer>© 2026 AALDIXYZ BROWSER <span>Built for your own browsing workspace</span></footer>
+  </main>
+</div>
+<dialog id="profile-dialog"><form method="dialog" id="profile-form"><div class="dialog-head"><div><div class="eyebrow">PROFILE MANAGER</div><h2 id="dialog-title">New profile</h2></div><button class="icon-btn" value="cancel" aria-label="Close">×</button></div><label>Profile name</label><input id="profile-name" maxlength="40" placeholder="e.g. Work account" required><label>Notes (optional)</label><textarea id="profile-notes" rows="3" placeholder="What is this profile for?"></textarea><div class="dialog-actions"><button class="secondary" value="cancel">Cancel</button><button class="primary" id="save-profile" value="default">Save profile</button></div></form></dialog>
+<script src="app.js"></script>
+</body></html>
